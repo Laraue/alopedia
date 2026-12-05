@@ -6,6 +6,17 @@
 // original PNG as a fallback. To serve them from a CDN, change the base URL below.
 const illustrationsBaseUrl = '/images/illustrations'
 
+/** Who drew an illustration: the credit under it links to their page for this project. */
+interface Illustrator {
+  name: string
+  url: string
+}
+
+const anastasiaBelyanskaya: Illustrator = {
+  name: 'Анастасия Белянская',
+  url: 'https://belyanskaya.com/illustrations/alopedia/',
+}
+
 interface IllustrationFrame {
   /** The file name without an extension: `<file>.avif` and `<file>.png` must both exist. */
   file: string
@@ -20,6 +31,7 @@ interface Illustration {
   columns?: number
   frames: IllustrationFrame[]
   height: number
+  illustrator: Illustrator
   width: number
 }
 
@@ -55,6 +67,7 @@ const illustrations: Record<string, Illustration> = {
       },
     ],
     height: 384,
+    illustrator: anastasiaBelyanskaya,
     width: 636,
   },
   'alopecia-areata-patch': {
@@ -70,6 +83,7 @@ const illustrations: Record<string, Illustration> = {
       },
     ],
     height: 900,
+    illustrator: anastasiaBelyanskaya,
     width: 1350,
   },
   'follicle-miniaturization': {
@@ -85,6 +99,7 @@ const illustrations: Record<string, Illustration> = {
       },
     ],
     height: 750,
+    illustrator: anastasiaBelyanskaya,
     width: 1350,
   },
   'hair-cycle': {
@@ -117,6 +132,7 @@ const illustrations: Record<string, Illustration> = {
       },
     ],
     height: 600,
+    illustrator: anastasiaBelyanskaya,
     width: 600,
   },
   'ludwig-scale': {
@@ -144,6 +160,7 @@ const illustrations: Record<string, Illustration> = {
       },
     ],
     height: 500,
+    illustrator: anastasiaBelyanskaya,
     width: 600,
   },
   'norwood-scale': {
@@ -201,6 +218,7 @@ const illustrations: Record<string, Illustration> = {
       },
     ],
     height: 250,
+    illustrator: anastasiaBelyanskaya,
     width: 500,
   },
 }
@@ -233,9 +251,12 @@ export const renderIllustration = (id: string): string => {
       )
     })
     .join('')
+  const { illustrator } = illustration
 
   return (
     `<figure class="illustration"><ol class="illustration-frames" style="--illustration-columns: ${illustration.columns ?? 4}">${frames}</ol>` +
-    `<figcaption>${escapeHtml(illustration.caption)}</figcaption></figure>\n`
+    `<figcaption>${escapeHtml(illustration.caption)}` +
+    `<span class="illustration-credit">Иллюстрация: <a href="${escapeHtml(illustrator.url)}" target="_blank" rel="noopener">${escapeHtml(illustrator.name)}</a></span>` +
+    '</figcaption></figure>\n'
   )
 }
