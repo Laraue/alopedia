@@ -177,6 +177,13 @@ const openInternalLink = async (event: MouseEvent): Promise<void> => {
   margin-top: var(--space-3);
 }
 
+/* Who drew it: a quiet line under the caption. */
+.prose :deep(.illustration-credit) {
+  display: block;
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-1);
+}
+
 @media (max-width: 36rem) {
   .prose :deep(.illustration-frames) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
