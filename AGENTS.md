@@ -8,3 +8,16 @@
   ARCHITECTURE.md).
 - Medical content: no dosing advice beyond the official labeling, cite sources, every medical page
   shows the disclaimer.
+
+## Illustrations
+
+How drawn illustrations are added or replaced (from ALO-18):
+
+- Crop the frames from the artist's file with ffmpeg; each frame is a PNG.
+- Make the AVIF next to each PNG with `sips -s format avif <file>.png --out <file>.avif`. Both files
+  go in `public/images/illustrations/<id>/`: pages show the AVIF and keep the PNG as the fallback.
+- Add or update the entry in `layers/content/server/content/illustrations.ts` (frames, `width`,
+  `height`, caption) and put `::illustration[id]` in the articles.
+- Update `updatedAt` in every article that shows the illustration, also when only an image is
+  replaced.
+- After the deploy, send those pages to IndexNow and Google.
