@@ -11,6 +11,8 @@
 
 ## Illustrations
 
+Use only illustrations by Anastasia Belyanskaya for article visuals. Do not add photographs or AI-generated images.
+
 How drawn illustrations are added or replaced (from ALO-18):
 
 - Crop the frames from the artist's file with ffmpeg; each frame is a PNG.
