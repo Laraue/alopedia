@@ -76,7 +76,7 @@ const page = data.value
 // A short article reads fine without a table of contents.
 const showToc = page.headings.length >= 3
 
-const { createdAt, description, keywords, medical, title, updatedAt } = page.meta
+const { conditions, createdAt, description, keywords, medical, title, updatedAt } = page.meta
 
 if (keywords.length > 0) {
   useHead({ meta: [{ content: keywords.join(', '), name: 'keywords' }] })
@@ -88,9 +88,27 @@ useSeoMeta({
   ogType: 'article',
   title,
 })
+// Inline WebPage.about objects are resolved as organizations by nuxt-schema-org.
+const conditionNodes = medical
+  ? (conditions ?? []).map((name) => ({
+      '@id': `#/schema/MedicalCondition/${encodeURIComponent(name)}`,
+      '@type': 'MedicalCondition',
+      name,
+    }))
+  : []
+
 useSchemaOrg([
-  // Medical pages are MedicalWebPage, so search engines see what the text is about.
-  ...(medical ? [defineWebPage({ '@type': 'MedicalWebPage', dateModified: updatedAt })] : []),
+  ...conditionNodes,
+  ...(medical
+    ? [
+        {
+          ...defineWebPage({ '@type': 'MedicalWebPage', dateModified: updatedAt }),
+          about: conditionNodes.length
+            ? conditionNodes.map((node) => ({ '@id': node['@id'] }))
+            : undefined,
+        },
+      ]
+    : []),
   defineArticle({
     dateModified: updatedAt,
     datePublished: createdAt,

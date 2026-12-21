@@ -59,6 +59,7 @@ title: Гнездная (очаговая) алопеция
 description: One or two sentences for the search snippet and the card.
 order: 1                 # position in the section
 medical: true            # shows the disclaimer, marks the page as MedicalWebPage
+conditions: [Гнездная алопеция]  # optional MedicalCondition subjects of the page (about)
 icon: category           # sections only: home page icon (see app/components/SectionIcon.vue)
 hint: Гнездная, андрогенная  # sections only: short line under the name on the home page
 keywords: [гнездная алопеция, очаговая алопеция]

@@ -39,6 +39,7 @@ export const parseContentEntry = (file: string, raw: string): ContentEntry => {
   }
 
   const order = Number(attributes['order'] ?? 0)
+  const conditions = attributes['conditions']
   const keywords = attributes['keywords']
   const hint = attributes['hint']
   const icon = attributes['icon']
@@ -46,6 +47,7 @@ export const parseContentEntry = (file: string, raw: string): ContentEntry => {
   return {
     body,
     meta: {
+      conditions: Array.isArray(conditions) ? conditions : undefined,
       createdAt: text(attributes['createdAt'], 'createdAt', file),
       description: text(attributes['description'], 'description', file),
       hint: typeof hint === 'string' ? hint : undefined,
