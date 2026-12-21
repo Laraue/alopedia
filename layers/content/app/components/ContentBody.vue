@@ -121,6 +121,40 @@ const openInternalLink = async (event: MouseEvent): Promise<void> => {
   margin: var(--space-6) 0;
 }
 
+.prose :deep(.clinical-photos) {
+  margin: var(--space-6) 0 0;
+}
+
+.prose :deep(.clinical-photos > div) {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.prose :deep(.clinical-photos img) {
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  object-fit: cover;
+  object-position: center top;
+  width: 100%;
+}
+
+.prose :deep(.clinical-photos figcaption) {
+  margin-top: var(--space-3);
+}
+
+.prose :deep(.clinical-photos + p) {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .prose :deep(.clinical-photos > div) {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Drawn illustrations (server/content/illustrations.ts). The drawings have a white background, so
    the card stays white in the dark theme too. */
 .prose :deep(.illustration) {
