@@ -4,6 +4,7 @@
 export type ContentKind = 'article' | 'section'
 
 export type ContentMeta = {
+  conditions?: string[]
   createdAt: string
   description: string
   // Sections only: a short line for the home page's section list.
