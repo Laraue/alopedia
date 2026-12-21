@@ -139,6 +139,17 @@ const openInternalLink = async (event: MouseEvent): Promise<void> => {
   width: 100%;
 }
 
+.prose :deep(.clinical-photos-compact > div) {
+  margin-inline: auto;
+  max-width: 35rem;
+}
+
+.prose :deep(.clinical-photos-compact img) {
+  justify-self: center;
+  max-width: 17rem;
+}
+
+
 .prose :deep(.clinical-photos figcaption) {
   margin-top: var(--space-3);
 }

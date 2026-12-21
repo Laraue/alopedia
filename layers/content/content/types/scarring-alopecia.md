@@ -16,15 +16,15 @@ updatedAt: 2026-12-21
 
 На снимках показана одна из форм рубцовой алопеции — плоский лишай волосистой части головы (лихен планопилярис).
 
-<figure class="clinical-photos">
+<figure class="clinical-photos clinical-photos-compact">
   <div>
-    <img src="/images/photos/lichen-planopilaris.jpg" width="972" height="776" alt="Среди волос на темени виден розоватый участок неправильной формы">
-    <img src="/images/photos/lichen-planopilaris-dermoscopy.jpg" width="1052" height="776" alt="Под дерматоскопом видны отдельные волосы и розоватая кожа между ними">
+    <img src="/images/photos/lichen-planopilaris.jpg" width="780" height="620" alt="Среди волос на темени виден розоватый участок неправильной формы">
+    <img src="/images/photos/lichen-planopilaris-dermoscopy.jpg" width="840" height="620" alt="Под дерматоскопом видны отдельные волосы и розоватая кожа между ними">
   </div>
   <figcaption>На первом фото виден участок поредения на темени. На втором — тот же участок под дерматоскопом. При десятикратном увеличении врач может рассмотреть кожу вокруг волос и проверить, видны ли устья фолликулов.</figcaption>
 </figure>
 
-Фото: Kołcz и соавторы, 2024. [Рисунок 1](https://doi.org/10.3390/jcm13164898), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Снимки обрезаны и увеличены.
+Фото: Kołcz и соавторы, 2024. [Рисунок 1](https://doi.org/10.3390/jcm13164898), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Снимки обрезаны, резкость слегка повышена.
 
 По обычной фотографии трудно отличить рубцовую алопецию от [гнездной](/types/alopecia-areata). Если после осмотра и дерматоскопии диагноз остаётся неясным, врач может предложить биопсию кожи головы.
 
